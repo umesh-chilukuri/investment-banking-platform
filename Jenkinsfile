@@ -64,9 +64,9 @@ pipeline {
             steps {
                 echo "🚀 Deploying application using Docker Compose..."
                 sh '''
-                    docker compose down || true
-                    docker compose pull
-                    docker compose up -d
+                    docker-compose down || true
+                    docker-compose pull
+                    docker-compose up -d
                 '''
             }
         }
@@ -76,7 +76,7 @@ pipeline {
                 echo "✅ Verifying running containers..."
                 sh '''
                     sleep 30
-                    docker compose ps
+                    docker-compose ps
                 '''
             }
         }
@@ -90,7 +90,7 @@ pipeline {
 
         failure {
             echo "❌ Deployment failed!"
-            sh 'docker compose logs'
+            sh 'docker-compose logs'
         }
 
         always {
