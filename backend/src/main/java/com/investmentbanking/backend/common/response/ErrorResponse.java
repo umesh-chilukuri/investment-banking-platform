@@ -1,0 +1,28 @@
+package com.investmentbanking.backend.common.response;
+
+import java.util.List;
+
+public class ErrorResponse {
+
+    private boolean success;
+    private String message;
+    private List<String> errors;
+
+    public ErrorResponse(String message, List<String> errors) {
+        this.success = false;
+        this.message = message;
+        this.errors = errors;
+    }
+
+    public boolean isSuccess() {
+        return success;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public List<String> getErrors() {
+        return errors;
+    }
+}
