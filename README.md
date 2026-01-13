@@ -1,5 +1,4 @@
 # Investment Banking Deal Portal
-
 A full-stack web application for managing investment banking deals, built with React (frontend) and Spring Boot (backend).
 
 ## 🚀 Features
