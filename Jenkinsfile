@@ -2,12 +2,10 @@ pipeline {
     agent any
 
     environment {
-        DOCKERHUB_USER = "umesh802"
-
         BACKEND_IMAGE  = "umesh802/investment-banking-backend"
         FRONTEND_IMAGE = "umesh802/investment-banking-frontend"
-
-        BUILD_TAG = "${BUILD_NUMBER}"
+        BUILD_TAG      = "${BUILD_NUMBER}"
+        DEPLOY_DIR     = "/opt/investment-banking"
     }
 
     stages {
@@ -64,7 +62,7 @@ pipeline {
             steps {
                 echo "🚀 Deploying application using Docker Compose..."
                 sh '''
-                    docker-compose down || true
+                    cd $DEPLOY_DIR
                     docker-compose pull
                     docker-compose up -d
                 '''
@@ -75,7 +73,7 @@ pipeline {
             steps {
                 echo "✅ Verifying running containers..."
                 sh '''
-                    sleep 30
+                    cd $DEPLOY_DIR
                     docker-compose ps
                 '''
             }
@@ -91,11 +89,6 @@ pipeline {
         failure {
             echo "❌ Deployment failed!"
             sh 'docker-compose logs'
-        }
-
-        always {
-            echo "🧹 Cleaning Jenkins workspace..."
-            cleanWs()
         }
     }
 }
